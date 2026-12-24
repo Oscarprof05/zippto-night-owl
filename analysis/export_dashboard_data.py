@@ -31,7 +31,7 @@ for t in ['m2_by_band', 'm2_city_band', 'm2_night_breakeven']:
     con.execute(f"COPY {t} TO 'dashboard_data/{t}.csv' (HEADER)")
 print(con.execute("SELECT count(*), sum(contribution_margin) FROM 'dashboard_data/orders.parquet'").fetchall())
 
-# experiment outputs used by the dashboard's Experiment tab
+# experiment and forecast outputs used by the dashboard
 import shutil, glob
-for f in glob.glob('outputs/experiment_*.csv'):
+for f in glob.glob('outputs/experiment_*.csv') + glob.glob('outputs/forecast_*.csv'):
     shutil.copy(f, 'dashboard_data/')
