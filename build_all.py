@@ -5,7 +5,7 @@
 1. Downloads the dataset zip from the AccioJob link into data/ (skipped if already there)
 2. Cleans the data and answers the 12 questions   (sql/01, sql/02)
 3. Experiment readout                            (analysis/experiment.py)
-4. Bonus analysis                                (analysis/bonus_night_users_day.py)
+4. Bonus analyses                                (analysis/bonus_night_users_day.py, analysis/forecast.py)
 5. Unit economics + dashboard data               (sql/03, analysis/export_dashboard_data.py)
 """
 import io, os, runpy, sys, urllib.request, zipfile
@@ -35,7 +35,8 @@ def main(local_zip=None):
     fetch_data(local_zip)
     os.makedirs("outputs", exist_ok=True)
     for script in ["run_answers.py", "analysis/experiment.py",
-                   "analysis/bonus_night_users_day.py", "analysis/export_dashboard_data.py"]:
+                   "analysis/bonus_night_users_day.py", "analysis/forecast.py",
+                   "analysis/export_dashboard_data.py"]:
         print(f"--- {script}")
         runpy.run_path(script, run_name="__main__")
 

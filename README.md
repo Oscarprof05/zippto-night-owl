@@ -43,6 +43,7 @@ streamlit run streamlit_app.py            # M5 dashboard
 | `sql/03_unit_economics.sql` | M2 margin by hour band, city, break-even |
 | `analysis/experiment.py` | M4 randomisation checks, effects with bootstrap CIs, novelty |
 | `analysis/bonus_night_users_day.py` | Bonus: day halo of night users (difference-in-differences) |
+| `analysis/forecast.py` | Bonus: 4-week night demand forecast (control trend + decaying novelty) |
 | `build_all.py` | Downloads the data and runs every step |
 | `streamlit_app.py` | M5 dashboard (runs build_all.py on first load) |
 | `docs/report.md` | Report: CFO memo (M6), M1–M4, bonus, M7 |

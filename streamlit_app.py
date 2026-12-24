@@ -20,7 +20,8 @@ NIGHT, DAY = "#3B4CCA", "#F2A541"
 @st.cache_resource(show_spinner="First load: downloading the dataset and rebuilding all tables (about a minute)...")
 def build():
     """On a fresh deploy dashboard_data/ does not exist yet, so run the full pipeline once."""
-    if not os.path.exists("dashboard_data/orders.parquet"):
+    needed = ["orders.parquet", "experiment_effects.csv", "m2_night_breakeven.csv", "forecast_weekly.csv"]
+    if not all(os.path.exists(os.path.join("dashboard_data", f)) for f in needed):
         import build_all
         build_all.main()
     return True
@@ -35,11 +36,13 @@ def load():
     rnd = pd.read_csv("dashboard_data/experiment_randomisation.csv")
     wk = pd.read_csv("dashboard_data/experiment_weekly.csv")
     be = pd.read_csv("dashboard_data/m2_night_breakeven.csv")
-    return o, eff, rnd, wk, be
+    fw = pd.read_csv("dashboard_data/forecast_weekly.csv")
+    fcity = pd.read_csv("dashboard_data/forecast_city.csv")
+    return o, eff, rnd, wk, be, fw, fcity
 
 
 build()
-orders, effects, randomisation, weekly_exp, breakeven = load()
+orders, effects, randomisation, weekly_exp, breakeven, forecast_wk, forecast_city = load()
 
 # ------------------------------------------------------------------ filters
 st.sidebar.title("🌙 Filters")
@@ -91,8 +94,8 @@ def kpis(df):
 for col, (k, v) in zip(st.columns(7), kpis(f).items()):
     col.metric(k, v)
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["📊 Overview", "💰 Night unit economics", "🧪 Experiment", "🔎 Drill-down", "🧹 Data quality"])
+tab1, tab2, tab3, tab6, tab4, tab5 = st.tabs(
+    ["📊 Overview", "💰 Night unit economics", "🧪 Experiment", "🔮 Forecast", "🔎 Drill-down", "🧹 Data quality"])
 
 # ------------------------------------------------------------------ overview
 with tab1:
@@ -168,6 +171,28 @@ with tab3:
     st.plotly_chart(fig, width="stretch")
     st.caption("Randomisation checks")
     st.dataframe(randomisation.round(4), width="stretch", hide_index=True)
+
+# ------------------------------------------------------------------ forecast (bonus)
+with tab6:
+    st.subheader("Night orders: next 4 weeks (weeks 9-12 after launch)")
+    st.caption("Control group = linear trend; free-delivery group = control level + a novelty excess that decays "
+               "exponentially (it halves about every 2 weeks). Shaded band = 80% interval. Full population, "
+               "not affected by filters.")
+    fig = go.Figure()
+    fig.add_scatter(x=forecast_wk.week_since_launch, y=forecast_wk.actual, mode="lines+markers",
+                    name="Actual", line_color=NIGHT)
+    fut = forecast_wk.dropna(subset=["forecast_end_free_delivery"])
+    fig.add_scatter(x=list(fut.week_since_launch) + list(fut.week_since_launch[::-1]),
+                    y=list(fut.high_80) + list(fut.low_80[::-1]), fill="toself", mode="none",
+                    fillcolor="rgba(59,76,202,0.15)", name="80% interval")
+    fig.add_scatter(x=fut.week_since_launch, y=fut.forecast_keep_free_delivery, mode="lines+markers",
+                    name="Forecast: keep free delivery", line=dict(dash="dash", color=DAY))
+    fig.add_scatter(x=fut.week_since_launch, y=fut.forecast_end_free_delivery, mode="lines+markers",
+                    name="Forecast: end free delivery", line=dict(dash="dot", color="#2E9E5B"))
+    fig.update_layout(xaxis_title="Week since launch", yaxis_title="Night orders per week")
+    st.plotly_chart(fig, width="stretch")
+    st.markdown("**By city (if free delivery ends)**")
+    st.dataframe(forecast_city.drop(columns="share"), width="stretch", hide_index=True)
 
 # ------------------------------------------------------------------ drill-down
 with tab4:
