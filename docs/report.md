@@ -27,6 +27,8 @@ Repo: https://github.com/Oscarprof05/zippto-night-owl · Dashboard: https://zipp
 - Night users do not order more during the day (difference-in-differences: −0.007 day orders per week). So nights must pay for themselves, with no day halo to count on.
 - Eight weeks is short. The novelty decline may continue, and holiday and festive demand is not yet in the data.
 
+**Forecast (bonus).** Expect about **3,500–3,560 night orders a week** over the next 4 weeks. Ending free delivery costs only about **20–40 night orders a week** (about 1%). It raises night margin by about **₹42,000–44,000 a week** (≈₹1.7 lakh over 4 weeks), because the free-delivery group goes back to paying the ₹25 fee.
+
 ---
 
 ## M1 Data quality
@@ -156,6 +158,31 @@ The lift declines by about 4.3 percentage points per week (p = 0.002).
 | Day-only users | 31,366 | 0.447 | 0.452 | +0.005 |
 
 The difference-in-differences is **−0.007 day orders per week**, i.e. no halo. Night users were not heavier day users before launch, and they did not become heavier after. Nights neither steal day orders nor create them.
+
+## Bonus: 4-week night demand forecast
+
+Total night orders fell from 3,946 in week 1 to about 3,540, but that is **not** falling demand. The control group is flat or slightly rising (+9.8 orders a week). The drop is the free-delivery novelty wearing off. So the two groups are forecast separately:
+- **Control:** linear trend.
+- **Free delivery:** the control level plus an "excess" that decays exponentially. It halves about every **2 weeks**.
+
+| Week since launch | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|
+| Forecast if free delivery continues | 3,540 | 3,548 | 3,560 | 3,573 |
+| Forecast if free delivery ends | 3,501 | 3,521 | 3,541 | 3,560 |
+| 80% interval | 3,410–3,631 | 3,430–3,639 | 3,450–3,650 | 3,469–3,664 |
+
+**By city, if free delivery ends (week 9 → 12):**
+
+| City | Week 9 → week 12 |
+|---|---|
+| Bengaluru | 1,188 → 1,208 |
+| Mumbai | 1,083 → 1,101 |
+| Gurugram | 629 → 640 |
+| Hyderabad | 601 → 611 |
+
+**What this means.** Ending free delivery costs about 20–40 night orders a week, but the free-delivery group goes back to paying ₹25. Night margin before store cost rises by about **₹42–44k a week** (₹61.99 vs ₹37.26 per order on about 1,760–1,800 orders).
+
+**Limits.** This is fitted on only 8 points. It assumes no seasonality, no change in the number of night stores, and that the novelty decay continues. The 80% interval covers fit noise, not those structural changes.
 
 ---
 
