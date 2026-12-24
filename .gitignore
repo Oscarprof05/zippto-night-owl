@@ -1,0 +1,6 @@
+zippto.duckdb
+__pycache__/
+.venv/
+data/
+outputs/
+dashboard_data/
