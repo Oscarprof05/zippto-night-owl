@@ -184,6 +184,12 @@ Total night orders fell from 3,946 in week 1 to about 3,540, but that is **not**
 
 **Limits.** This is fitted on only 8 points. It assumes no seasonality, no change in the number of night stores, and that the novelty decay continues. The 80% interval covers fit noise, not those structural changes.
 
+## Bonus: "ask the data"
+
+The dashboard has a **💬 Ask the data** tab. You type a question such as *"Which city has the worst night margin?"* or *"Refund rate at night by city"*, and it answers from the cleaned orders table.
+
+It deliberately does **not** use a language model to produce numbers. It reads the question for a metric (orders, GMV, net GMV, AOV, margin, on-time, refund rate, repeat rate, night share), filters (city, hour band, experiment group, period) and an optional breakdown (by city, band, hour, week, store, group). It then computes the answer in pandas and prints the exact filters it used. If it does not understand a question it says so and offers examples, rather than guessing. Its answers were checked against the 12-question table (e.g. Hyderabad night margin −₹52.14, night AOV ₹475.08, night repeat rate 85.72%).
+
 ---
 
 ## M7 AI judgment
