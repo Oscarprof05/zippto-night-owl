@@ -44,6 +44,7 @@ streamlit run streamlit_app.py            # M5 dashboard
 | `analysis/experiment.py` | M4 randomisation checks, effects with bootstrap CIs, novelty |
 | `analysis/bonus_night_users_day.py` | Bonus: day halo of night users (difference-in-differences) |
 | `analysis/forecast.py` | Bonus: 4-week night demand forecast (control trend + decaying novelty) |
+| `analysis/ask_data.py` | Bonus: "ask the data" tab: plain-English question → filters + metric, computed from the cleaned orders |
 | `build_all.py` | Downloads the data and runs every step |
 | `streamlit_app.py` | M5 dashboard (runs build_all.py on first load) |
 | `docs/report.md` | Report: CFO memo (M6), M1–M4, bonus, M7 |

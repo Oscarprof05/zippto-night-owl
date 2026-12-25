@@ -10,6 +10,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from analysis.ask_data import EXAMPLES, answer
+
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
 
 BAND_ORDER = ["Night (00-04)", "Morning (06-12)", "Afternoon (12-17)",
@@ -94,8 +96,9 @@ def kpis(df):
 for col, (k, v) in zip(st.columns(7), kpis(f).items()):
     col.metric(k, v)
 
-tab1, tab2, tab3, tab6, tab4, tab5 = st.tabs(
-    ["📊 Overview", "💰 Night unit economics", "🧪 Experiment", "🔮 Forecast", "🔎 Drill-down", "🧹 Data quality"])
+tab1, tab2, tab3, tab6, tab7, tab4, tab5 = st.tabs(
+    ["📊 Overview", "💰 Night unit economics", "🧪 Experiment", "🔮 Forecast", "💬 Ask the data",
+     "🔎 Drill-down", "🧹 Data quality"])
 
 # ------------------------------------------------------------------ overview
 with tab1:
@@ -193,6 +196,21 @@ with tab6:
     st.plotly_chart(fig, width="stretch")
     st.markdown("**By city (if free delivery ends)**")
     st.dataframe(forecast_city.drop(columns="share"), width="stretch", hide_index=True)
+
+# ------------------------------------------------------------------ ask the data (bonus)
+with tab7:
+    st.subheader("Ask the data in plain English")
+    st.caption("Answers are computed directly from the cleaned orders (no language model, so no made-up "
+               "numbers). Each answer lists the exact filters it used. Sidebar filters do not apply here; "
+               "put the city, hour band or group in your question.")
+    pick = st.selectbox("Try an example", ["(type your own below)"] + EXAMPLES)
+    q = st.text_input("Your question", value="" if pick.startswith("(") else pick,
+                      placeholder="e.g. Which city has the worst night margin?")
+    if q:
+        text, table = answer(q, orders)
+        st.markdown(text)
+        if table is not None:
+            st.dataframe(table, width="stretch")
 
 # ------------------------------------------------------------------ drill-down
 with tab4:
