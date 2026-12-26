@@ -7,6 +7,7 @@ India AI Open, Round 2, Data Analyst (Gen AI), Build track.
 pip install -r requirements.txt
 python build_all.py          # downloads the official dataset into data/, rebuilds everything, prints the 12 answers
 streamlit run streamlit_app.py
+python -m pytest -q          # 9 checks: a fresh rebuild reproduces all 12 answers + ask-the-data
 ```
 The dataset is not committed. `build_all.py` downloads it from the AccioJob link in the brief.
 - `sql/01_clean.sql`: data cleaning (city names, UTC→IST, duplicates, test orders, refunds)
@@ -45,6 +46,7 @@ streamlit run streamlit_app.py            # M5 dashboard
 | `analysis/bonus_night_users_day.py` | Bonus: day halo of night users (difference-in-differences) |
 | `analysis/forecast.py` | Bonus: 4-week night demand forecast (control trend + decaying novelty) |
 | `analysis/ask_data.py` | Bonus: "ask the data" tab: plain-English question → filters + metric, computed from the cleaned orders |
+| `tests/test_answers.py` | Checks that a rebuild reproduces the submitted answers |
 | `build_all.py` | Downloads the data and runs every step |
 | `streamlit_app.py` | M5 dashboard (runs build_all.py on first load) |
 | `docs/report.md` | Report: CFO memo (M6), M1–M4, bonus, M7 |
