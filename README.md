@@ -2,6 +2,8 @@
 
 India AI Open, Round 2, Data Analyst (Gen AI), Build track.
 
+**Live dashboard:** https://zippto-night-owl-vishvash.streamlit.app · **Report (CFO memo, M1–M7, bonus):** [docs/report.md](docs/report.md)
+
 ## How to run
 ```bash
 pip install -r requirements.txt
